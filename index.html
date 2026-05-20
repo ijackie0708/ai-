@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI/SW 진로 분석 포트폴리오</title>
+    <style>
+        /* [1. CSS: 변수 및 기본 설정] */
+        :root {
+            --bg-dark: #0a0e17; /* 네이비 블랙 */
+            --bg-card: #151b29; /* 카드 배경 */
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --neon-green: #39ff14; /* 포인트 형광 그린 */
+            --neon-blue: #00f0ff;  /* 포인트 네온 블루 */
+            --nav-height: 70px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 부드러운 스크롤 */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* [2. CSS: 내비게이션 바] */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: var(--nav-height);
+            background: rgba(10, 14, 23, 0.85);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+            text-decoration: none;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+        }
+
+        .logo span {
+            color: var(--neon-blue);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--neon-green);
+            text-shadow: 0 0 8px var(--neon-green);
+        }
+
+        /* [3. CSS: 섹션 공통 및 애니메이션] */
+        section {
+            padding: calc(var(--nav-height) + 4rem) 5% 4rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+            text-align: center;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-desc {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* [4. CSS: 미래 유망 직무 & 핵심 역량 (Grid 카드 디자인)] */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 240, 255, 0.5);
+            box-shadow: 0 10px 30px rgba(0, 240, 255, 0.1);
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            color: var(--neon-blue);
+            margin-bottom: 1rem;
+        }
+
+        .card h3::before {
+            content: '🚀';
+            margin-right: 10px;
+        }
+
+        /* [5. CSS: 4년 로드맵 (세로형 타임라인)] */
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: rgba(0, 240, 255, 0.3);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+
+        .timeline-item.left {
+            left: 0;
+        }
+
+        .timeline-item.right {
+            left: 50%;
+        }
+
+        /* 타임라인 원형 마커 */
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: var(--bg-dark);
+            border: 4px solid var(--neon-green);
+            top: 20px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-item.right::after {
+            left: -10px;
+        }
+
+        .timeline-content {
+            padding: 1.5rem;
+            background-color: var(--bg-card);
+            border-radius: 15px;
+            border: 1px solid rgba(57, 255, 20, 0.2);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.15);
+        }
+
+        .timeline-content h3 {
+            color: var(--neon-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .cite {
+            font-size: 0.8rem;
+            color: var(--neon-blue);
+            vertical-align: super;
+        }
+
+        /* [6. CSS: 반응형 모바일 설정] */
+        @media screen and (max-width: 768px) {
+            nav ul {
+                display: none; /* 모바일에서는 내비게이션 숨김 (또는 햄버거 메뉴 구현 가능) */
+            }
+            .timeline::after {
+                left: 31px;
+            }
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 0px;
+            }
+            .timeline-item.right {
+                left: 0%;
+            }
+            .timeline-item.left::after, .timeline-item.right::after {
+                left: 21px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 내비게이션 바 -->
+    <header>
+        <a href="#" class="logo">My<span>Career.</span></a>
+        <nav>
+            <ul>
+                <li><a href="#careers" class="nav-link">미래 유망 직무</a></li>
+                <li><a href="#skills" class="nav-link">핵심 필수 역량</a></li>
+                <li><a href="#roadmap" class="nav-link">나의 4년 로드맵</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- [섹션 1] 미래 유망 직무 (마크다운 3번 내용) -->
+    <section id="careers">
+        <h2 class="section-title fade-in">미래 유망 직무 Top 3</h2>
+        <p class="section-desc fade-in">거시적인 기술 트렌드와 미시적 기업 채용 현장의 격차를 잇는 2026년 블루오션 직무를 분석했습니다 <span class="cite">[1]</span>.</p>
+        
+        <div class="grid-container fade-in">
+            <div class="card">
+                <h3>도메인 특화 AI 엔지니어</h3>
+                <p>범용 AI 모델을 특정 산업(커머스, 결제, 금융 등)의 맥락과 지식에 맞춰 미세 조정(Fine-tuning)하고 비즈니스 로직과 통합하는 직무입니다 <span class="cite">[2]</span>. 기업 맞춤형 모델을 다루는 엔지니어의 가치가 극대화될 것입니다 <span class="cite">[2]</span>.</p>
+            </div>
+            <div class="card">
+                <h3>고트래픽 MSA 아키텍트</h3>
+                <p>다중 AI 에이전트 시스템(MAS) 환경에서 폭발적으로 증가하는 API 호출 및 트래픽을 처리합니다 <span class="cite">[3]</span>. 클라우드 기반 대용량 처리 시스템과 마이크로서비스 아키텍처(MSA)를 안정적으로 설계하는 역할입니다 <span class="cite">[3]</span>.</p>
+            </div>
+            <div class="card">
+                <h3 style="font-size:1.2rem;">AI 보안 및 디지털 출처 검증 전문가</h3>
+                <p>프롬프트 인젝션 등 AI 보안 위협을 방어하고, AI로 생성된 데이터 및 외부 유입 콘텐츠의 진위와 출처(Digital Provenance)를 검증합니다 <span class="cite">[4]</span>. 무결성을 증명하는 전문 보안 인력의 수요가 급증합니다 <span class="cite">[4]</span>.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- [섹션 2] 핵심 필수 역량 (마크다운 2번 내용) -->
+    <section id="skills" style="background-color: #0d121c;">
+        <h2 class="section-title fade-in">2026 채용 시장 핵심 역량</h2>
+        <p class="section-desc fade-in">뛰어난 IT 인재는 설계자, 융합자, 개척자의 역할을 수행해야 합니다 <span class="cite">[5]</span>.</p>
+        
+        <div class="grid-container fade-in">
+            <div class="card" style="border-color: rgba(57, 255, 20, 0.3);">
+                <h3 style="color: var(--neon-green);">컨텍스트 엔지니어링 역량</h3>
+                <p>비즈니스 도메인 이해를 기반으로 합니다. 단순히 기획서대로 코딩하는 것을 넘어, 비즈니스 로직을 깊이 이해하고 최신 데이터와 비즈니스 맥락(Context)을 AI에 주입하는 융합 능력이 필수적입니다 <span class="cite">[6]</span>.</p>
+            </div>
+            <div class="card" style="border-color: rgba(57, 255, 20, 0.3);">
+                <h3 style="color: var(--neon-green);">클라우드 네이티브 & MSA 설계</h3>
+                <p>복잡해지는 AI 연산과 다중 시스템 간의 통신을 병목 현상 없이 유연하게 처리할 수 있는 아키텍처 설계 능력이 그 어느 때보다 중요합니다 <span class="cite">[7]</span>. 전체 서비스 안정성을 담보해야 합니다 <span class="cite">[7]</span>.</p>
+            </div>
+            <div class="card" style="border-color: rgba(57, 255, 20, 0.3);">
+                <h3 style="color: var(--neon-green);">디지털 무결성(보안) 검증</h3>
+                <p>시스템 안정성을 선제적으로 확보합니다. 침해 이후의 대응을 넘어 사전 예측으로 방어하는 선제적 사이버 보안 역량과 데이터의 진위와 출처를 검증하는 역량이 최우선 과제입니다 <span class="cite">[8]</span>.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- [섹션 3] 나의 4년 로드맵 (마크다운 1번 내용 - 세로형 타임라인) -->
+    <section id="roadmap">
+        <h2 class="section-title fade-in">도메인 특화 AI 컨텍스트 엔지니어 로드맵</h2>
+        <p class="section-desc fade-in">탄탄한 백엔드 인프라 역량과 맞춤형 AI 설계 역량을 동시에 갖춘 인재로 성장하기 위한 4년 가이드입니다 <span class="cite">[9]</span>.</p>
+        
+        <div class="timeline fade-in">
+            <div class="timeline-item left">
+                <div class="timeline-content">
+                    <h3>🎓 1학년: 기초 CS 체력 단련</h3>
+                    <p>단순 코딩 문법을 넘어 기업 백엔드와 AI 모델의 근간이 되는 체력을 기릅니다. Python과 Java의 객체지향 패러다임을 이해하고, RDBMS의 구조와 SQL 작성 능력을 기릅니다 <span class="cite">[9]</span>. 간단한 웹 서비스 CRUD를 구축해봅니다 <span class="cite">[9]</span>.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item right">
+                <div class="timeline-content">
+                    <h3>🚀 2학년: 클라우드 & 플랫폼 적응</h3>
+                    <p>안정적인 인프라 환경을 경험합니다. AWS 또는 GCP를 활용한 배포와 Docker 컨테이너 기술을 익히고, AI 네이티브 개발 플랫폼(GitHub Copilot 등)을 활용해 개발 생산성을 올립니다 <span class="cite">[10]</span>. 이커머스 도메인 클론 코딩을 진행합니다 <span class="cite">[10]</span>.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item left">
+                <div class="timeline-content">
+                    <h3>🧠 3학년: DSLM & MAS 융합</h3>
+                    <p>특정 비즈니스 도메인에 맞게 AI를 조율합니다. RAG나 파인튜닝을 통해 도메인 특화 언어 모델(DSLM)을 구축하고, 다중 에이전트 시스템(MAS) 설계를 학습합니다 <span class="cite">[11]</span>. 도메인 특화 AI 에이전트를 직접 개발합니다 <span class="cite">[11]</span>.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item right">
+                <div class="timeline-content">
+                    <h3>🛡️ 4학년: MSA & AI 보안 고도화</h3>
+                    <p>시스템을 튜닝하고 리스크를 방어합니다. AI 에이전트 간 폭발적인 통신량을 감당할 MSA 설계 역량을 기르고, SynthID나 C2PA 같은 기술로 디지털 출처 및 선제적 보안 원리를 익힙니다 <span class="cite">[12]</span>. 고트래픽 대응 캡스톤 프로젝트를 진행합니다 <span class="cite">[12]</span>.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="fade-in" style="margin-top: 3rem; text-align: center; color: var(--text-muted); font-size: 0.9rem;">
+            💡 결론: 기술의 화려함보다는 '비즈니스 문제 해결'과 '시스템 안정성 확보'에 초점을 맞추어 프로젝트 경험을 쌓겠습니다 <span class="cite">[13]</span>.
+        </div>
+    </section>
+
+    <!-- [JavaScript] -->
+    <script>
+        // 1. 스크롤에 따른 메뉴 활성화 (Active Nav Link)
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                // 현재 스크롤 위치가 해당 섹션 내에 있는지 확인
+                if (pageYOffset >= (sectionTop - sectionHeight / 3)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // 2. 요소 페이드 인 애니메이션 (Intersection Observer 활용)
+        const fadeElements = document.querySelectorAll('.fade-in');
+
+        const appearOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            });
+        }, appearOptions);
+
+        fadeElements.forEach(el => {
+            appearOnScroll.observe(el);
+        });
+    </script>
+
+</body>
+</html>
